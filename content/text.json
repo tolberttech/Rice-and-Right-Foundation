@@ -1,4 +1,15 @@
 {
   "note": "Wording changed in the website editor for text that belongs to a page's design. page '*' means every page.",
-  "items": []
+  "items": [
+    {
+      "page": "events.html",
+      "from": "Where communities, government, civil society and partners come together.",
+      "to": "Where communities, government, civil society and partners come together"
+    },
+    {
+      "page": "index.html",
+      "from": "From the Land Rights Law to Liberia’s climate commitments, RRF brings the voices of rural communities to where national decisions are made.",
+      "to": "From the Land Rights Law to Liberia’s climate commitments, RRF brings the voices of rural communities to where national decisions are made"
+    }
+  ]
 }
