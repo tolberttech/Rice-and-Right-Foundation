@@ -26,7 +26,7 @@ export function buildContext(dir = join(process.cwd(), 'content')) {
     `Mission: ${site.mission}`,
     `Overall objective: ${site.objective}`,
     `Core values: ${site.values.map((v) => `${v.name}: ${v.text}`).join(' ')}`,
-    `Leadership: ${site.director.name}, ${site.director.role}. RRF is governed by an independent Board of Directors: ${read(dir, 'team.json').board.map((b) => `${b.name} (${b.role})`).join(', ')}.`,
+    `Leadership: ${site.director.name}, ${site.director.role}. RRF is governed by an independent Board of Directors: ${read(dir, 'team.json').board.map((b) => `${b.name} (${b.role})`).join(', ')}. Staff: ${read(dir, 'team.json').staff.filter((s) => !s.placeholder).map((b) => `${b.name} (${b.role})`).join(', ')}.`,
     `Contact: phone/WhatsApp ${site.phone}; email ${site.email}; office ${site.address.join(', ')}.`,
     ``,
     `# Programmes`,

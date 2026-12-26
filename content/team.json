@@ -1,5 +1,5 @@
 {
-  "note": "Staff entries marked placeholder: true are hidden until RRF sends the staff list. Photos live in assets/img/team/.",
+  "note": "Photos live in assets/img/team/. Entries marked placeholder: true are hidden.",
   "leadership": [
     {
       "name": "James M. Yarsiah",
@@ -10,24 +10,64 @@
   ],
   "staff": [
     {
-      "name": "Programme Manager",
-      "role": "Land Governance",
-      "placeholder": true
+      "name": "John F. Kelvin",
+      "role": "National Project Coordinator",
+      "photo": "assets/img/team/john-f-kelvin.jpg"
     },
     {
-      "name": "Programme Officer",
-      "role": "Natural Resources",
-      "placeholder": true
+      "name": "Moses B. Kollie",
+      "role": "Programme Coordinator",
+      "photo": "assets/img/team/moses-b-kollie.jpg"
     },
     {
-      "name": "Finance & Admin Officer",
-      "role": "Operations",
-      "placeholder": true
+      "name": "Snotee O. Sorboh",
+      "role": "Communication & Reporting Officer",
+      "photo": "assets/img/team/snotee-o-sorboh.jpg"
     },
     {
-      "name": "Gender Focal Person",
-      "role": "Women Empowerment",
-      "placeholder": true
+      "name": "S. Alexander M. Cole",
+      "role": "Accountant",
+      "photo": "assets/img/team/s-alexander-m-cole.jpg"
+    },
+    {
+      "name": "Flomo K. Yarsiah",
+      "role": "IT Specialist & Logistics Officer",
+      "photo": "assets/img/team/flomo-k-yarsiah.jpg"
+    },
+    {
+      "name": "Amin Komara",
+      "role": "Programme Assistant",
+      "photo": "assets/img/team/amin-komara.jpg"
+    },
+    {
+      "name": "Acquoi F. Yarsiah",
+      "role": "Finance Assistant",
+      "photo": "assets/img/team/acquoi-f-yarsiah.jpg"
+    },
+    {
+      "name": "Christana Saye",
+      "role": "Finance Assistant",
+      "photo": "assets/img/team/christana-saye.jpg"
+    },
+    {
+      "name": "Lucia L. Vah",
+      "role": "Finance Assistant",
+      "photo": "assets/img/team/lucia-l-vah.jpg"
+    },
+    {
+      "name": "Alliue M. Sombai",
+      "role": "IT Assistant",
+      "photo": "assets/img/team/alliue-m-sombai.jpg"
+    },
+    {
+      "name": "Peiwu Bondo",
+      "role": "Office Assistant",
+      "photo": "assets/img/team/peiwu-bondo.jpg"
+    },
+    {
+      "name": "Moore G. Doalon",
+      "role": "Driver",
+      "photo": "assets/img/team/moore-g-doalon.jpg"
     }
   ],
   "board": [

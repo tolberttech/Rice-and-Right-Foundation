@@ -120,7 +120,7 @@ ${pageHero({ eyebrow: 'Team & Board', title: 'The people behind RRF', lead: 'Law
 </section>
 ${staff.length ? `<section class="section section-paper">
   <div class="wrap">
-    ${sectionHead({ eyebrow: 'Staff', title: 'Programme & operations team' })}
+    ${sectionHead({ eyebrow: 'Staff', title: 'Programme & operations team', lead: 'The team that runs RRF’s programmes, finance and operations from our Paynesville office and in the counties.' })}
     <ul class="people">${staff.map(person).join('')}</ul>
   </div>
 </section>` : `<section class="section section-paper">
