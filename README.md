@@ -35,6 +35,29 @@ All text lives in the `content/` folder. Edit a file, then run `npm run build`.
 
 **Forms** (contact, volunteer, newsletter): create a free form endpoint (for example Formspree) and paste its URL into `formEndpoint` in `site.json`. Until then, forms open the visitor's email app, addressed to rightsrice@gmail.com.
 
+## Website editor (/admin)
+
+Staff change the website at `https://<the website>/admin/` with one password, on a phone or a computer:
+
+- **Chat:** say what to change, and attach photos, documents or videos. The AI prepares the changes; it cannot publish.
+- **Edit:** forms for every section (contact and donation details, programmes, news, events, team, gallery, reports, videos, partners, FAQ).
+- **Preview:** the real page with the draft applied. Tap any text or photo to change it.
+- **Publish:** shows every change (before and after) first. The live website updates one to two minutes later.
+- **History:** earlier versions; "Bring back" puts one in the draft.
+
+Set these in Vercel → Project → Settings → Environment Variables, then redeploy. Never write them in the repository or in a chat.
+
+| Name | Value |
+|---|---|
+| `ADMIN_PASSWORD` | the editor's password, at least 12 characters. Changing it signs everybody out |
+| `GITHUB_TOKEN` | a GitHub fine-grained token for **this repository only**, permission **Contents: Read and write**. It has an expiry date: renew it before then |
+| `GRANDPA_*` | already set for Ask RRF; the editor's chat uses the same |
+| `CMS_BRANCH`, `CMS_REPO` | optional; default to the branch and repository Vercel deployed |
+
+Publishing saves `content/*.json` and the uploaded files as a commit named "Website editor: …", and Vercel rebuilds from it. Run `git pull` before working on the code. Files can be up to 25 MB; longer videos go on YouTube as a link. Colours, layout and the address that receives form messages can only be changed in the code.
+
+Code: `admin/` (screen, plus `schema.js`, which lists what may be edited), `api/admin.js` (server), `src/render.mjs` (pages, shared by the build and the preview).
+
 ## Structure
 
 ```

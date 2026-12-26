@@ -1,6 +1,6 @@
 import { icon } from '../icons.mjs';
 import { esc } from '../layout.mjs';
-import { pageHero, sectionHead, storyCard, photo, pic, getPhoto, fmtDate, CATEGORY_ICON } from '../components.mjs';
+import { pageHero, sectionHead, storyCard, photo, pic, getPhoto, fmtDate, CATEGORY_ICON, videoCard } from '../components.mjs';
 
 const filterBar = (cats, label) =>
   `<div class="filters" role="group" aria-label="${label}" data-filters>
@@ -9,7 +9,7 @@ const filterBar = (cats, label) =>
   </div>`;
 
 const fmtMonth = (d) => (d.length === 7 ? new Date(d + '-01T00:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : d);
-export default function media({ site, stories, events, gallery, resources }) {
+export default function media({ site, stories, events, gallery, resources, videos }) {
   const cats = [...new Set(stories.map((s) => s.category))];
   const newsBody = `
 ${pageHero({ eyebrow: 'News & Stories', title: 'From the field', lead: 'Stories of communities claiming their rights, and updates on our work across Liberia.', tone: 'red', crumbs: [['News & Stories']], photo: 'land-for-life-toolkit-launch-2025' })}
@@ -90,16 +90,22 @@ ${convene.length ? `<section class="section section-paper">
   </div>
 </section>` : ''}`;
 
-  const photos = gallery.items.map((id) => getPhoto(id)).filter(Boolean);
+  const photos = gallery.items.map((id) => ({ id, ...getPhoto(id) })).filter((g) => g.file);
   const galleryBody = `
 ${pageHero({ eyebrow: 'Gallery', title: 'Our work in pictures', lead: 'Moments from communities, forums and the field.', tone: 'gold', crumbs: [['Media', 'news.html'], ['Gallery']], photo: 'national-land-rights-conference-2024' })}
 <section class="section">
   <div class="wrap">
     ${photos.length ? `<ul class="gallery" data-gallery>
-      ${photos.map((g, i) => `<li data-reveal style="--d:${(i % 3) * 60}ms"><button type="button" class="g-item" data-caption="${esc(g.caption)}" data-full="assets/img/photos/${g.file}-1600.jpg" aria-label="View larger: ${esc(g.caption)}">${pic(g.file, { sizes: '(max-width: 720px) 100vw, 33vw' })}</button></li>`).join('')}
+      ${photos.map((g, i) => `<li data-reveal style="--d:${(i % 3) * 60}ms"><button type="button" class="g-item" data-caption="${esc(g.caption)}" data-full="assets/img/photos/${g.file}-1600.jpg" aria-label="View larger: ${esc(g.caption)}">${pic(g.id, { sizes: '(max-width: 720px) 100vw, 33vw' })}</button></li>`).join('')}
     </ul>` : `<div class="empty-state" data-reveal><span class="es-icon">${icon('image')}</span><h3>Photos from the field are on their way</h3><p>New photographs from our field work will appear here.</p>${site.facebook ? `<a class="btn btn-primary" href="${site.facebook}" rel="noopener">${icon('facebook')} Visit our Facebook page</a>` : ''}</div>`}
   </div>
 </section>
+${videos.items.length ? `<section class="section section-paper" id="videos">
+  <div class="wrap">
+    ${sectionHead({ eyebrow: 'Videos', title: 'Watch our work' })}
+    <ul class="videos">${videos.items.map(videoCard).join('')}</ul>
+  </div>
+</section>` : ''}
 <dialog class="lightbox" data-lightbox aria-label="Image viewer">
   <button type="button" class="lb-close" data-lb-close aria-label="Close">${icon('close')}</button>
   <div class="lb-stage" data-lb-stage></div>
@@ -117,7 +123,7 @@ ${pageHero({ eyebrow: 'Resources', title: 'Reports & publications', lead: 'Annua
     </div>
     <ul class="resources" data-filter-list>
       ${resources.items.map((r, i) => `<li class="res" data-cat="${esc(r.type)}" data-text="${esc((r.title + ' ' + r.text).toLowerCase())}" data-reveal style="--d:${(i % 3) * 60}ms">
-        <span class="res-icon">${icon('file')}<b>PDF</b></span>
+        <span class="res-icon">${icon('file')}<b>${r.file && !r.file.endsWith('.pdf') ? r.file.split('.').pop().toUpperCase() : 'PDF'}</b></span>
         <div class="res-body"><p class="tag">${esc(r.type)}${r.year ? ' · ' + r.year : ''}</p><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div>
         ${r.file ? `<a class="btn btn-primary btn-sm" href="${r.file}" download>${icon('download')} Download</a>` : `<a class="btn btn-outline btn-sm" href="mailto:${site.email}?subject=${encodeURIComponent('Request: ' + r.title)}">${icon('mail')} Request a copy</a>`}
       </li>`).join('')}

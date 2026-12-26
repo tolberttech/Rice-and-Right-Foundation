@@ -5,7 +5,8 @@
 const faqA = (faq, start) => (faq.find((f) => f.q.toLowerCase().startsWith(start.toLowerCase())) || {}).a || '';
 const list = (items) => items.map((t) => `• ${t}`).join('\n');
 
-export function buildAssistant({ site, programmes, impact, stories, partners, events, resources, faq }) {
+export function buildAssistant({ site, programmes, impact, stories, partners, events, resources, faq, team }) {
+  const chair = team.board.find((p) => /chair/i.test(p.role) && !/vice/i.test(p.role));
   const years = new Date().getFullYear() - site.founded;
   const main = programmes.filter((p) => p.kind === 'programme');
   const cross = programmes.filter((p) => p.kind === 'cross');
@@ -75,7 +76,7 @@ export function buildAssistant({ site, programmes, impact, stories, partners, ev
       a: `Our publications include:\n${list(resources.items.map((r) => r.title))}\n\nYou can download them or request a copy by email from the Resources page.`,
       links: [['Reports & publications', 'resources.html']] },
     { id: 'team', keys: ['director', 'leader', 'leadership', 'head', 'ceo', 'founder', 'team', 'staff', 'board', 'yarsiah', 'james', 'chairman', 'chair', 'konneh', 'board members', 'coordinator', 'accountant', 'who works', 'employees', 'who runs', 'who leads', 'management'],
-      a: `RRF is led by ${site.director.name}, ${site.director.role}. The Executive Director leads RRF's strategy, partnerships and advocacy. A programme and operations team of 12 staff runs RRF's work from the Paynesville office and in the counties. RRF is governed by an independent Board of Directors, chaired by Prof. Sekou Konneh.`,
+      a: `RRF is led by ${site.director.name}, ${site.director.role}. The Executive Director leads RRF's strategy, partnerships and advocacy. A programme and operations team of ${team.staff.filter((p) => !p.placeholder).length} staff runs RRF's work from the Paynesville office and in the counties. RRF is governed by an independent Board of Directors${chair ? `, chaired by ${chair.name}` : ''}.`,
       links: [['Team & Board', 'team.html']] },
     { id: 'contact', keys: ['contact', 'phone', 'call', 'number', 'email', 'reach', 'talk to', 'speak', 'whatsapp', 'message', 'get in touch'],
       a: `You can reach RRF on:\n• Phone/WhatsApp: ${site.phone}\n• Email: ${site.email}\n• Office: ${site.address.join(', ')}`,

@@ -13,6 +13,7 @@
 // Health check: open /api/chat?check=1 in a browser. It shows which settings are present (never their
 // values), sends one short test question and reports the AI service's answer or its error code.
 import { buildContext } from '../src/ai-context.mjs';
+import { callAI, chatUrl, readText, systemMessages } from '../src/ai-client.mjs';
 
 let CONTEXT;
 const hits = new Map(); // simple per-visitor rate limit (best effort)
@@ -34,44 +35,6 @@ function limited(ip) {
   hits.set(ip, list);
   if (hits.size > 5000) hits.clear();
   return list.length > 15;
-}
-
-function authHeaders(key) {
-  const name = (process.env.GRANDPA_AUTH_HEADER || 'Authorization').trim();
-  const prefix = process.env.GRANDPA_AUTH_PREFIX ?? (name.toLowerCase() === 'authorization' ? 'Bearer' : '');
-  return { [name]: prefix ? `${prefix} ${key}` : key };
-}
-
-// Grandpa AI accepts at most 8000 characters per message, so long instructions are sent as
-// several system messages, split at line breaks.
-const MAX_MSG = 7500;
-function systemMessages(text) {
-  const parts = [];
-  let cur = '';
-  for (const line of String(text).split('\n')) {
-    const add = cur ? `${cur}\n${line}` : line;
-    if (add.length <= MAX_MSG) { cur = add; continue; }
-    if (cur) parts.push(cur);
-    cur = line.slice(0, MAX_MSG);
-  }
-  if (cur) parts.push(cur);
-  return parts.map((content) => ({ role: 'system', content }));
-}
-
-// Note: Grandpa AI returns an empty answer when max_tokens is too small (400 was not enough), so 1500 is used.
-// Accept a base address like https://example.com/v1 and add the standard chat path.
-function chatUrl(url) {
-  const u = String(url || '').trim();
-  return /\/v\d+\/?$/.test(u) ? `${u.replace(/\/$/, '')}/chat/completions` : u;
-}
-
-async function callAI({ key, url, model, messages, opts = {} }, signal) {
-  return fetch(chatUrl(url), {
-    method: 'POST',
-    signal,
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...authHeaders(key) },
-    body: JSON.stringify({ ...(model ? { model } : {}), messages, ...(opts.maxTokens === 0 ? {} : { max_tokens: opts.maxTokens || 1500 }), temperature: opts.temperature ?? 0.3 }),
-  });
 }
 
 const redact = (text, key) => String(text || '').split(key).join('[key]').replace(/\s+/g, ' ').slice(0, 300);
@@ -109,17 +72,6 @@ async function healthCheck(res, full = false, question = '', q = {}) {
     out.result = e?.name === 'AbortError' ? 'The AI service did not answer within 20 seconds.' : `Could not reach the AI service: ${redact(e?.cause?.code || e?.message || e, key)}`;
   } finally { clearTimeout(timer); }
   return res.status(200).json(out);
-}
-
-function readText(data) {
-  return (
-    data?.choices?.[0]?.message?.content ??
-    data?.choices?.[0]?.text ??
-    data?.output_text ??
-    data?.content?.[0]?.text ??
-    data?.message?.content ??
-    data?.reply ?? data?.response ?? data?.text ?? ''
-  );
 }
 
 export default async function handler(req, res) {

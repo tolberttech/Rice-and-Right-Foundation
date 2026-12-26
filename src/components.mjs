@@ -1,6 +1,7 @@
 import { icon } from './icons.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { esc } from './layout.mjs';
 
 const TONES = {
@@ -85,10 +86,13 @@ export const setPhotos = (p) => { PH = p || {}; };
 // Photos fill tall frames (object-fit: cover), so ask for the large file on big screens and sharp phones.
 export const COVER_SIZES = '(max-width: 1080px) 160vw, 100vw';
 const VER = new Map();
+let ROOT = ''; // set by build.mjs; the editor's preview has no files to version
+export const setAssetRoot = (dir) => { ROOT = dir; };
 const ver = (file) => {
+  if (!ROOT) return '';
   if (!VER.has(file)) {
     let v = '';
-    try { v = createHash('md5').update(readFileSync(new URL(`../${file}`, import.meta.url))).digest('hex').slice(0, 8); } catch {}
+    try { v = createHash('md5').update(readFileSync(join(ROOT, file))).digest('hex').slice(0, 8); } catch {}
     VER.set(file, v ? `?v=${v}` : '');
   }
   return VER.get(file);
@@ -112,6 +116,19 @@ export const CATEGORY_ICON = { 'Corporate accountability': 'scale', 'Land govern
 // Low-resolution photos (map-launch-2018, scales-training-salayea-lofa, rrf-board-staff-2025) are kept out
 // of the big banners until full-size originals are available.
 const HERO_POOL = ['national-land-rights-conference-2024', 'youth-land-rights-conference-2026', 'community-members-field', 'icm-mediation-monrovia-2025', 'land-for-life-toolkit-launch-2025'];
+
+/** YouTube video id from any usual YouTube address, or ''. */
+export const youtubeId = (url = '') => (String(url).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/) || [])[1] || '';
+
+export function videoCard(v, i = 0) {
+  const yt = youtubeId(v.url);
+  const media = v.file
+    ? `<video controls preload="metadata" playsinline src="${v.file}#t=0.1"></video>`
+    : yt
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(v.title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+      : `<a class="vid-link" href="${esc(v.url)}" target="_blank" rel="noopener">${icon('arrowUpRight')} Watch the video</a>`;
+  return `<li class="vid" data-reveal style="--d:${(i % 2) * 70}ms"><div class="vid-media">${media}</div><h3>${esc(v.title)}</h3>${v.text ? `<p>${esc(v.text)}</p>` : ''}</li>`;
+}
 
 export function pageHero({ eyebrow, title, lead, tone = 'indigo', crumbs = [], base = '', photo: ph = '' }) {
   const hp = ph && PH[ph];
