@@ -65,7 +65,7 @@ async function healthCheck(res, full = false, question = '', q = {}) {
     try { data = JSON.parse(raw); } catch {}
     const text = data ? String(readText(data)).trim() : '';
     if (r.ok && text) out.result = `WORKING. The AI replied: ${text.slice(0, question ? 600 : 80)}`;
-    if (question && data) out.ai_shape = redact(JSON.stringify(data, (k, v) => (typeof v === 'string' && v.length > 120 ? `${v.slice(0, 120)}…` : v)), key);
+    else if (question && data) out.ai_shape = redact(JSON.stringify(data, (k, v) => (typeof v === 'string' && v.length > 120 ? `${v.slice(0, 120)}…` : v)), key);
     else if (r.ok) { out.result = 'The AI service answered, but not in a format this site understands.'; out.ai_answer = redact(raw, key); }
     else { out.result = 'The AI service refused the request.'; out.ai_error = redact(raw, key); }
   } catch (e) {
