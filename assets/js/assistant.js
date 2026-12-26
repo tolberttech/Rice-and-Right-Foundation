@@ -206,10 +206,15 @@
 
   // Gentle one-time invitation after a few seconds on the first visit.
   try {
-    if (!sessionStorage.getItem('ast-hint')) {
+    if (!sessionStorage.getItem('ast-hint') && !localStorage.getItem('ast-hint-closed')) {
       setTimeout(() => { if (!root.classList.contains('is-open')) root.classList.add('show-hint'); sessionStorage.setItem('ast-hint', '1'); }, 6000);
       setTimeout(() => root.classList.remove('show-hint'), 16000);
     }
   } catch { /* storage unavailable */ }
-  root.querySelector('.ast-hint')?.addEventListener('click', () => { root.classList.remove('show-hint'); open(); });
+  root.querySelector('.ast-hint-open')?.addEventListener('click', () => { root.classList.remove('show-hint'); open(); });
+  // Closed with the X: do not show it again on this device
+  root.querySelector('.ast-hint-x')?.addEventListener('click', () => {
+    root.classList.remove('show-hint');
+    try { localStorage.setItem('ast-hint-closed', '1'); } catch { /* storage blocked */ }
+  });
 })();

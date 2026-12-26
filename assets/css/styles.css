@@ -1376,3 +1376,11 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
   .people:not(.people-lead) .person h3 { font-size: 1rem; line-height: 1.25; }
   .people:not(.people-lead) .person .role { font-size: .8rem; }
 }
+
+/* Ask RRF invitation: message plus close button */
+.ast-hint { display: flex; align-items: flex-start; padding: 0; visibility: hidden; }
+.assistant.show-hint .ast-hint { visibility: visible; }
+.ast-hint button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.ast-hint-open { flex: 1; padding: 12px 0 12px 16px; text-align: left; }
+.ast-hint .ast-hint-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; color: var(--muted, #6d6886); border-radius: 12px; }
+.ast-hint .ast-hint-x:hover { color: var(--red-500); }

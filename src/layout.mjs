@@ -148,7 +148,10 @@ function footer(site, base, year) {
   </div>
 </div>
 <div class="assistant" data-assistant data-base="${base}">
-  <button class="ast-hint" type="button" tabindex="-1" aria-hidden="true">Have a question about RRF? <strong>Ask me</strong></button>
+  <div class="ast-hint">
+    <button class="ast-hint-open" type="button">Have a question about RRF? <strong>Ask me</strong></button>
+    <button class="ast-hint-x" type="button" aria-label="Close this message"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
   <section class="ast-panel" id="ast-panel" role="dialog" aria-modal="false" aria-labelledby="ast-title" hidden>
     <header class="ast-head">
       <span class="ast-avatar" aria-hidden="true">${icon('chat')}</span>
