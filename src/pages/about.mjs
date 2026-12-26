@@ -6,7 +6,7 @@ const initials = (n) => { const w = n.split(/\s+/).filter((x) => /^[A-Z][a-z]/.t
 
 function person(p, i) {
   return `<li class="person${p.placeholder ? ' is-ph' : ''}" data-reveal style="--d:${(i % 4) * 70}ms">
-  <div class="avatar">${p.photo ? `<img src="${p.photo}" alt="${esc(p.name)}" loading="lazy">` : `<span>${p.placeholder ? icon('people') : initials(p.name)}</span>`}</div>
+  <div class="avatar">${p.photo ? `<img src="${p.photo}" alt="${esc(p.name)}, ${esc(p.role)}" width="600" height="600" loading="lazy" decoding="async">` : `<span>${p.placeholder ? icon('people') : initials(p.name)}</span>`}</div>
   <h3>${esc(p.name)}</h3>
   <p class="role">${esc(p.role)}</p>
   ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ''}
@@ -94,7 +94,7 @@ ${pageHero({ eyebrow: 'About RRF', title: 'A Liberian voice for land, rights and
 
 <section class="section section-paper">
   <div class="wrap leader" data-reveal>
-    <div class="leader-avatar"><span>JY</span></div>
+    <div class="leader-avatar">${team.leadership[0].photo ? `<img src="${team.leadership[0].photo}" alt="${esc(site.director.name)}, ${esc(site.director.role)}" width="600" height="600" loading="lazy" decoding="async">` : '<span>JY</span>'}</div>
     <div>
       <p class="eyebrow">Leadership</p>
       <h2>${esc(site.director.name)}</h2>

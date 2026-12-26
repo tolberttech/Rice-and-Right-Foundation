@@ -1,17 +1,70 @@
 {
-  "note": "Replace placeholder entries (placeholder: true) with the staff and board list from RRF.",
+  "note": "Staff entries marked placeholder: true are hidden until RRF sends the staff list. Photos live in assets/img/team/.",
   "leadership": [
-    { "name": "James M. Yarsiah", "role": "Executive Director", "bio": "Leads RRF's strategy, partnerships and advocacy on land rights, natural resource governance and community empowerment in Liberia." }
+    {
+      "name": "James M. Yarsiah",
+      "role": "Executive Director",
+      "bio": "Leads RRF's strategy, partnerships and advocacy on land rights, natural resource governance and community empowerment in Liberia.",
+      "photo": "assets/img/team/james-m-yarsiah.jpg"
+    }
   ],
   "staff": [
-    { "name": "Programme Manager", "role": "Land Governance", "placeholder": true },
-    { "name": "Programme Officer", "role": "Natural Resources", "placeholder": true },
-    { "name": "Finance & Admin Officer", "role": "Operations", "placeholder": true },
-    { "name": "Gender Focal Person", "role": "Women Empowerment", "placeholder": true }
+    {
+      "name": "Programme Manager",
+      "role": "Land Governance",
+      "placeholder": true
+    },
+    {
+      "name": "Programme Officer",
+      "role": "Natural Resources",
+      "placeholder": true
+    },
+    {
+      "name": "Finance & Admin Officer",
+      "role": "Operations",
+      "placeholder": true
+    },
+    {
+      "name": "Gender Focal Person",
+      "role": "Women Empowerment",
+      "placeholder": true
+    }
   ],
   "board": [
-    { "name": "Board Chair", "role": "Board of Directors", "placeholder": true },
-    { "name": "Board Member", "role": "Board of Directors", "placeholder": true },
-    { "name": "Board Member", "role": "Board of Directors", "placeholder": true }
+    {
+      "name": "Prof. Sekou Konneh",
+      "role": "Board Chairman",
+      "photo": "assets/img/team/sekou-konneh.jpg"
+    },
+    {
+      "name": "Tania Bernath",
+      "role": "Board Member",
+      "photo": "assets/img/team/tania-bernath.jpg"
+    },
+    {
+      "name": "Yassah Fallah",
+      "role": "Board Member",
+      "photo": "assets/img/team/yassah-fallah.jpg"
+    },
+    {
+      "name": "William Kawalwu",
+      "role": "Board Member",
+      "photo": "assets/img/team/william-kawalwu.jpg"
+    },
+    {
+      "name": "Daniel Kinsley",
+      "role": "Board Member",
+      "photo": "assets/img/team/daniel-kinsley.jpg"
+    },
+    {
+      "name": "Esther Thomas",
+      "role": "Board Member",
+      "photo": "assets/img/team/esther-thomas.jpg"
+    },
+    {
+      "name": "Abraham Tower",
+      "role": "Board Member",
+      "photo": "assets/img/team/abraham-tower.jpg"
+    }
   ]
 }

@@ -1363,3 +1363,16 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
   .ast-t-dots i, .ast-t-badge::after, .ast-t-bar, .ast-t-label.is-in { animation: none; }
   .ast-t-dots i { opacity: .8; }
 }
+
+/* Team photos */
+.leader-avatar { overflow: hidden; }
+.leader-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.person .avatar img { object-position: 50% 20%; }
+.person .avatar:has(img) { background: var(--paper); box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--line); }
+@media (max-width: 720px) {
+  .people:not(.people-lead) { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .people:not(.people-lead) .person { padding: 20px 10px; }
+  .people:not(.people-lead) .person .avatar { width: 96px; height: 96px; margin-bottom: 14px; }
+  .people:not(.people-lead) .person h3 { font-size: 1rem; line-height: 1.25; }
+  .people:not(.people-lead) .person .role { font-size: .8rem; }
+}
