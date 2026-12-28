@@ -64,8 +64,11 @@ export default async function handler(req, res) {
   try {
     const r = await callAI({ key, url, model, messages: [...systemMessages(CONTEXT.system), ...messages] }, ctrl.signal);
     if (!r.ok) {
-      console.error('Grandpa AI error', r.status, redact(await r.text(), key));
-      return res.status(502).json({ error: 'upstream' });
+      const raw = await r.text();
+      console.error('Grandpa AI error', r.status, redact(raw, key));
+      // Only the short error code goes out (for example "rate_limit"), never the message
+      let code = ''; try { code = String(JSON.parse(raw).error?.code || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 40); } catch {}
+      return res.status(502).json({ error: 'upstream', status: r.status, code });
     }
     const text = String(readText(await r.json())).trim();
     if (!text) return res.status(502).json({ error: 'empty' });
