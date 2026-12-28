@@ -30,6 +30,7 @@ All text lives in the `content/` folder. Edit a file, then run `npm run build`.
 | `resources.json` | Reports. Put PDFs in `assets/docs/` and set `"file"` |
 | `gallery.json` | Photos. Put images in `assets/img/gallery/` and set `"src"` |
 | `partners.json`, `faq.json` | Partners list and FAQ |
+| `privacy.json` | Privacy notice. Set `status` to `approved` once RRF agrees: this removes the "Draft" label and lets Google list the page |
 
 **Photos:** any photo slot without an image shows an illustrated placeholder. Add an `"image"` to a story or a `"src"` to a gallery item and the real photo replaces it.
 

@@ -7,6 +7,7 @@ import about from './pages/about.mjs';
 import work from './pages/work.mjs';
 import media from './pages/media.mjs';
 import action from './pages/action.mjs';
+import legal from './pages/legal.mjs';
 
 const decode = (s) => s.replace(/&(amp|lt|gt|quot|nbsp|#39|rsquo|lsquo|ldquo|rdquo|middot|copy);/g, (_, n) =>
   ({ amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', '#39': "'", rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', middot: '·', copy: '©' })[n]);
@@ -43,7 +44,7 @@ export function renderSite(content) {
   ctx.impact = { ...ctx.impact, stats: ctx.impact.stats.map((s) => (s.value === 'years' ? { ...s, value: new Date().getFullYear() - ctx.site.founded } : s)) };
   ctx.hasGallery = ctx.gallery.items.some((id) => ctx.photos[id]) || ctx.videos.items.length > 0;
   const stories = new Set(ctx.stories.map((s) => s.slug));
-  const pages = [home, about, work, media, action].flatMap((fn) => fn(ctx)).map((p) => {
+  const pages = [home, about, work, media, action, legal].flatMap((fn) => fn(ctx)).map((p) => {
     let html = layout({ site: ctx.site, hasGallery: ctx.hasGallery, programmes: ctx.programmes, ...p });
     // Links to a story that was deleted go to the news page instead of a missing page
     html = html.replace(/href="((?:\.\.\/)*)news\/([a-z0-9-]+)\.html"/g, (m, up, slug) => (stories.has(slug) ? m : `href="${up}news.html"`));

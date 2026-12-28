@@ -6,7 +6,7 @@ import { renderSite } from './src/render.mjs';
 import { buildAssistant } from './src/assistant.mjs';
 
 const read = (f) => JSON.parse(readFileSync(join('content', f), 'utf8'));
-const FILES = ['site', 'programmes', 'impact', 'stories', 'partners', 'team', 'events', 'resources', 'faq', 'gallery', 'photos', 'videos', 'text'];
+const FILES = ['site', 'programmes', 'impact', 'stories', 'partners', 'team', 'events', 'resources', 'faq', 'gallery', 'photos', 'videos', 'privacy', 'text'];
 setAssetRoot('.');
 const { ctx, pages } = renderSite(Object.fromEntries(FILES.map((f) => [f, read(`${f}.json`)])));
 
@@ -39,7 +39,7 @@ writeFileSync(join(OUT, 'assets/data/search.json'), JSON.stringify(searchIndex))
 // Lets the editor see when a published change is live
 writeFileSync(join(OUT, 'assets/data/build.json'), JSON.stringify({ commit: process.env.VERCEL_GIT_COMMIT_SHA || '' }));
 
-const urls = pages.filter((p) => p.path !== '404.html').map((p) => `  <url><loc>${ctx.site.url}/${p.path === 'index.html' ? '' : p.path}</loc></url>`);
+const urls = pages.filter((p) => p.path !== '404.html' && !p.noindex).map((p) => `  <url><loc>${ctx.site.url}/${p.path === 'index.html' ? '' : p.path}</loc></url>`);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nSitemap: ${ctx.site.url}/sitemap.xml\n`);
 writeFileSync(join(OUT, '.htaccess'), 'ErrorDocument 404 /404.html\nOptions -Indexes\n');

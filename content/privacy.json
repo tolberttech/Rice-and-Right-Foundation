@@ -1,0 +1,75 @@
+{
+  "status": "draft",
+  "updated": "2026-12-28",
+  "intro": "This notice explains what information this website collects, why, and what you can ask us to do with it. We collect only what we need to answer you and to run the website.",
+  "sections": [
+    {
+      "title": "Information you send us",
+      "body": [
+        "Contact form: your name, email address, phone number if you give one, the subject and your message.",
+        "Volunteer form: your name, email address, phone number and county or city if you give them, and what you tell us about your skills and interests.",
+        "Newsletter: your email address.",
+        "Emails, phone calls, WhatsApp messages and CVs: whatever you choose to share. WhatsApp messages are also covered by WhatsApp's own privacy policy."
+      ]
+    },
+    {
+      "title": "How we use it",
+      "body": [
+        "We use your information to reply to you, consider your application, send the newsletter you asked for, thank donors and give receipts.",
+        "We do not sell your information, and we do not use it for advertising."
+      ]
+    },
+    {
+      "title": "Sensitive matters",
+      "body": [
+        "Please do not put details of violence, abuse, a land conflict or a health matter in a website form or in the chat. Ask us to call you instead, so that you can speak to our team directly."
+      ]
+    },
+    {
+      "title": "The “Ask RRF” chat",
+      "body": [
+        "The chat is an automatic assistant, not a person, and it can make mistakes. Your questions are sent to Grandpa AI, an outside service, which writes the answers. Please do not type private information in the chat.",
+        "This website does not keep a copy of your chat. Grandpa AI handles the questions it receives under its own terms."
+      ]
+    },
+    {
+      "title": "Donations",
+      "body": [
+        "This website does not take payments and never asks for your card number or Mobile Money PIN. Gifts are made through Orange Money, MTN Mobile Money, a bank or a payment service, and each of them handles your payment details under its own privacy policy."
+      ]
+    },
+    {
+      "title": "Cookies and visitor tracking",
+      "body": [
+        "This website does not use advertising cookies or visitor tracking. Your browser may remember small choices, such as closing a message, on your own device only.",
+        "The map on the Contact page comes from Google, and some videos come from YouTube. Those companies may collect information, such as your internet address, when they are shown.",
+        "Like most websites, our hosting company records basic technical information, such as internet addresses, to keep the website working and secure."
+      ]
+    },
+    {
+      "title": "Who else handles your information",
+      "body": [
+        "Form messages are delivered to our email inbox by FormSubmit, and our email is provided by Google. The website is hosted by Vercel. These companies may handle information outside Liberia.",
+        "We share your information with others only when you agree, when it is needed to help you, or when the law requires it."
+      ]
+    },
+    {
+      "title": "How long we keep it",
+      "body": [
+        "We keep messages and applications only for as long as we need them for the reason you sent them, or as the law requires. You can leave the newsletter at any time by sending us an email."
+      ]
+    },
+    {
+      "title": "Photographs",
+      "body": [
+        "We publish photographs of our work with communities. If you or your child appears in a photograph and you want it removed, please tell us and we will take it down."
+      ]
+    },
+    {
+      "title": "Your choices",
+      "body": [
+        "You can ask us to show you the information we hold about you, to correct it or to delete it. If you are under 18, please ask a parent or guardian before sending us your information."
+      ]
+    }
+  ]
+}

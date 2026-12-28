@@ -73,11 +73,14 @@ async function loadContent(commit) {
   const tree = (await gh(`git/commits/${commit}`)).tree.sha;
   const dir = (await gh(`git/trees/${tree}`)).tree.find((t) => t.path === 'content');
   const entries = dir ? (await gh(`git/trees/${dir.sha}`)).tree : [];
-  const shas = {};
+  const shas = {}, absent = [];
   const content = Object.fromEntries(await Promise.all(FILES.map(async (f) => {
     const e = entries.find((t) => t.path === `${f}.json`);
     if (!e) {
-      if (f === 'videos' || f === 'text') return [f, { items: [] }]; // versions saved before the editor existed
+      // Versions saved before this file existed
+      absent.push(f);
+      if (f === 'privacy') return [f, { status: 'draft', updated: '', intro: '', sections: [] }];
+      if (f === 'videos' || f === 'text') return [f, { items: [] }];
       throw new Oops(500, `content/${f}.json is missing.`);
     }
     shas[f] = e.sha;
@@ -85,7 +88,7 @@ async function loadContent(commit) {
   })));
   // Older versions stored impact figures as plain numbers
   for (const s of content.impact.stats) if (typeof s.value === 'number') s.value = String(s.value);
-  return { content, shas, tree };
+  return { content, shas, tree, absent };
 }
 
 /* ---------- Files ---------- */
@@ -104,10 +107,10 @@ const TOPICS = {
   team: /staff|board|team|member|director|chair|name|title|role|job|person|people|portrait|driver|accountant|coordinator|officer/i, stories: /stor(y|ies)|news|article|blog|post/i,
   events: /event|conference|forum|meeting|workshop|launch|dialogue|date/i, gallery: /galler|photo|picture|image/i, photos: /photo|picture|image|caption|galler|banner/i,
   videos: /video|youtube|film|clip/i, resources: /report|document|pdf|publication|brief|download|resource|file|profile/i, programmes: /program|land|gender|women|agricult|human rights|natural|empower/i,
-  impact: /impact|figure|number|stat|law|polic|count(y|ies)|where we work|area/i, partners: /partner|sponsor|donor|logo|funder|agency|ministry/i, faq: /faq|question|answer/i,
+  impact: /impact|figure|number|stat|law|polic|count(y|ies)|where we work|area/i, partners: /partner|sponsor|donor|logo|funder|agency|ministry/i, faq: /faq|question|answer/i, privacy: /privacy|personal (data|information)|cookies?/i,
   site: /phone|whatsapp|e-?mail|address|contact|facebook|donat|momo|mobile money|orange|mtn|bank|paypal|card|mission|vision|objective|value|tagline/i,
 };
-const PAGE_FILES = { 'team.html': 'team', 'news.html': 'stories', 'events.html': 'events', 'gallery.html': 'gallery', 'resources.html': 'resources', 'programmes.html': 'programmes', 'impact.html': 'impact', 'partners.html': 'partners', 'faq.html': 'faq', 'contact.html': 'site', 'donate.html': 'site', 'about.html': 'site' };
+const PAGE_FILES = { 'team.html': 'team', 'news.html': 'stories', 'events.html': 'events', 'gallery.html': 'gallery', 'resources.html': 'resources', 'programmes.html': 'programmes', 'impact.html': 'impact', 'partners.html': 'partners', 'faq.html': 'faq', 'privacy.html': 'privacy', 'contact.html': 'site', 'donate.html': 'site', 'about.html': 'site' };
 
 function fieldsOf(def) {
   if (def.type === 'object') return `{${Object.entries(def.fields).filter(([, d]) => d.type !== 'locked' && d.type !== 'slug').map(([k, d]) => `${k}${d.required ? '*' : ''}: ${fieldsOf(d)}`).join(', ')}}`;
@@ -320,7 +323,8 @@ const ACTIONS = {
   },
   async version(body) {
     if (!SHA.test(body.sha)) throw new Oops(400, 'Unknown version.');
-    const { content } = await loadContent(body.sha);
+    const { content, absent } = await loadContent(body.sha);
+    if (absent.length) { const now = await loadContent(await head()); for (const f of absent) content[f] = now.content[f]; }
     return { content: normalise(content), errors: validate(content) };
   },
 };

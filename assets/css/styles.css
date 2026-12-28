@@ -1392,3 +1392,20 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
 .vid-link { display: inline-flex; gap: 8px; align-items: center; color: #fff; font-weight: 600; padding: 14px; }
 .vid h3 { margin: 14px 0 4px; font-size: 1.15rem; }
 .vid p { margin: 0; color: var(--muted); }
+
+/* Privacy notice */
+.legal { padding-block: 28px clamp(48px, 7vw, 88px); }
+.legal h1 { margin: 18px 0 8px; font-size: clamp(2rem, 5vw, 2.8rem); }
+.legal h2 { margin: 36px 0 10px; font-size: 1.35rem; }
+.legal p { margin: 0 0 12px; line-height: 1.75; }
+.legal-date { color: var(--muted); font-size: .92rem; }
+.legal .legal-draft { margin: 14px 0; padding: 12px 16px; border-radius: 10px; background: #FBF0C7; color: #5A4300; font-weight: 600; }
+.legal .legal-intro { margin-top: 18px; font-size: 1.12rem; }
+.legal-contact { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.legal-contact a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.form-privacy { margin: 12px 0 0; font-size: .86rem; color: var(--muted); text-align: center; }
+.footer-bottom a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ast-foot .ast-priv { display: block; margin-bottom: 4px; }
+.ast-foot .ast-priv a { color: inherit; font-weight: 500; text-decoration: underline; }
+.legal .crumbs, .legal .crumbs a { color: var(--muted); }
+.legal .crumbs a { text-decoration: underline; }

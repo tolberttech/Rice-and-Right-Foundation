@@ -1,7 +1,7 @@
 // What can be edited, and the rules each field must follow.
 // Shared by the editor page (browser) and api/admin.js (server), so both apply the same rules.
 
-export const FILES = ['site', 'programmes', 'impact', 'stories', 'partners', 'team', 'events', 'resources', 'faq', 'gallery', 'photos', 'videos', 'text'];
+export const FILES = ['site', 'programmes', 'impact', 'stories', 'partners', 'team', 'events', 'resources', 'faq', 'gallery', 'photos', 'videos', 'privacy', 'text'];
 
 const text = (label, o = {}) => ({ type: 'text', label, max: 200, ...o });
 const long = (label, o = {}) => ({ type: 'text', label, max: 3000, long: true, ...o });
@@ -93,6 +93,11 @@ export const SCHEMA = {
       file: locked(), w: locked(), h: locked(), small: locked(),
     }) },
   }, { page: 'gallery.html' }),
+  privacy: obj('Privacy notice', {
+    status: select('Status', [['draft', 'Draft: waiting for approval'], ['approved', 'Approved by RRF']]),
+    updated: { type: 'date', label: 'Last updated', required: true }, intro: long('Introduction', req),
+    sections: list('Sections', obj('Section', { title: text('Heading', req), body: list('Paragraphs', long('Paragraph', req), { min: 1 }) }), { min: 1 }),
+  }, { page: 'privacy.html' }),
   text: obj('Other page wording', {
     items: list('Changed wording', obj('Wording', { page: text('Page', req), from: long('Original', req), to: long('New wording', req) }), { max: 500 }),
   }),

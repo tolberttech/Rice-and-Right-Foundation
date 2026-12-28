@@ -116,6 +116,7 @@ ${pageHero({ eyebrow: 'Get involved', title: 'Lend your voice, skills and time.'
       <div class="field"><label for="v-avail">Availability</label><select id="v-avail" name="availability"><option>A few hours a week</option><option>Part-time</option><option>Full-time (internship)</option><option>Remote only</option></select></div>
       <div class="field"><label for="v-msg">Why do you want to volunteer with RRF?</label><textarea id="v-msg" name="message" rows="4"></textarea></div>
       <button class="btn btn-primary btn-block" type="submit">Send application ${icon('arrow')}</button>
+      <p class="form-privacy">We use your details only to reply to you. <a href="privacy.html">Privacy notice</a></p>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -166,6 +167,7 @@ ${pageHero({ eyebrow: 'Contact', title: "Let's talk.", lead: 'Questions, partner
       </div>
       <div class="field"><label for="c-msg">Message <span aria-hidden="true">*</span></label><textarea id="c-msg" name="message" rows="6" required></textarea></div>
       <button class="btn btn-primary btn-block" type="submit">Send message ${icon('arrow')}</button>
+      <p class="form-privacy">We use your details only to reply to you. <a href="privacy.html">Privacy notice</a></p>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>

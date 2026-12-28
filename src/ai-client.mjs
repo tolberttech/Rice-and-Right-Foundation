@@ -23,7 +23,7 @@ export function systemMessages(text) {
 
 // Note: Grandpa AI returns an empty answer when max_tokens is too small (400 was not enough), so 1500 is used.
 // Accept a base address like https://example.com/v1 and add the standard chat path.
-export function chatUrl(url) {
+function chatUrl(url) {
   const u = String(url || '').trim();
   return /\/v\d+\/?$/.test(u) ? `${u.replace(/\/$/, '')}/chat/completions` : u;
 }

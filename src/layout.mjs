@@ -131,7 +131,7 @@ function footer(site, base, year) {
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>© ${year} ${esc(site.legalName)}. Registered non-profit, Liberia. Founded ${site.foundedLabel}.</p>
+    <p>© ${year} ${esc(site.legalName)}. Registered non-profit, Liberia. Founded ${site.foundedLabel}. <a href="${base}privacy.html">Privacy</a></p>
     <p class="f-values"><span>Respect</span><span>Equity</span><span>Justice</span></p>
   </div>
 </footer>
@@ -164,13 +164,13 @@ function footer(site, base, year) {
       <input id="ast-input" type="text" placeholder="Type your question…" maxlength="300">
       <button type="submit" aria-label="Send">${icon('send')}</button>
     </form>
-    <p class="ast-foot">Prefer a person? <a href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello Rights & Rice Foundation,')}" target="_blank" rel="noopener">${icon('whatsapp')} WhatsApp our team</a></p>
+    <p class="ast-foot"><span class="ast-priv">Please don't share private details. <a href="${base}privacy.html">Privacy</a></span>Prefer a person? <a href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello Rights & Rice Foundation,')}" target="_blank" rel="noopener">${icon('whatsapp')} WhatsApp our team</a></p>
   </section>
   <button class="ast-launch" type="button" aria-expanded="false" aria-controls="ast-panel" aria-label="Ask RRF: chat assistant"><span class="ast-ic-open">${icon('chat')}</span><span class="ast-ic-close">${icon('close')}</span><span class="ast-label">Ask RRF</span></button>
 </div>`;
 }
 
-export function layout({ site, path, title, description, body, ogType = 'website', hasGallery = false, programmes = [] }) {
+export function layout({ site, path, title, description, body, ogType = 'website', hasGallery = false, programmes = [], noindex = false }) {
   const depth = path.split('/').length - 1;
   const base = path === '404.html' ? '/' : depth ? '../'.repeat(depth) : '';
   const year = new Date().getFullYear();
@@ -196,7 +196,7 @@ export function layout({ site, path, title, description, body, ogType = 'website
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${canonical}">
+<link rel="canonical" href="${canonical}">${noindex ? '\n<meta name="robots" content="noindex">' : ''}
 <meta name="theme-color" content="#291866">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(site.name)}">
